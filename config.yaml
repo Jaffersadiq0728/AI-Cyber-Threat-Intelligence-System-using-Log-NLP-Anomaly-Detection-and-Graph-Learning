@@ -1,0 +1,100 @@
+# ============================================================
+# AI Cyber Threat Intelligence System - Configuration
+# ============================================================
+
+system:
+  name: "AI Cyber Threat Intelligence System"
+  version: "1.0.0"
+  debug: true
+  log_level: "INFO"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_synthetic: "data/synthetic"
+  models_dir: "models"
+  logs_dir: "logs"
+
+data_collection:
+  synthetic_logs:
+    num_normal: 5000          # Normal log entries to generate
+    num_attack: 500           # Attack log entries to generate
+    attack_types:
+      - "port_scan"
+      - "brute_force"
+      - "sql_injection"
+      - "xss"
+      - "dos"
+      - "lateral_movement"
+      - "data_exfiltration"
+      - "malware_c2"
+
+preprocessing:
+  max_tokens: 512
+  min_log_length: 10
+  time_window_seconds: 60    # For session-based features
+  dbscan_eps: 0.5
+  dbscan_min_samples: 5
+
+nlp:
+  tfidf_max_features: 5000
+  tfidf_ngram_range: [1, 3]
+  word2vec_dim: 128
+  word2vec_window: 5
+  word2vec_min_count: 1
+  use_bert: false            # Set true for sentence-BERT (slower)
+  bert_model: "all-MiniLM-L6-v2"
+
+anomaly_detection:
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.05      # Expected % of anomalies
+    random_state: 42
+  autoencoder:
+    encoding_dim: 32
+    epochs: 50
+    batch_size: 256
+    learning_rate: 0.001
+    threshold_percentile: 95  # Reconstruction error threshold
+  one_class_svm:
+    kernel: "rbf"
+    nu: 0.05                 # Expected anomaly fraction
+    gamma: "auto"
+  ensemble:
+    voting: "soft"           # soft or hard voting
+    weights: [0.4, 0.35, 0.25]  # IsoForest, Autoencoder, 1-ClassSVM
+
+gnn:
+  hidden_channels: 64
+  num_layers: 3
+  dropout: 0.3
+  learning_rate: 0.005
+  epochs: 100
+  batch_size: 32
+  model_type: "GraphSAGE"    # GraphSAGE, GCN, or GAT
+
+graph:
+  node_types: ["ip", "user", "process", "port"]
+  edge_types: ["connects_to", "sends_to", "spawns", "authenticates"]
+  max_nodes: 500
+  max_edges: 2000
+
+threat_intel:
+  severity_thresholds:
+    critical: 0.85
+    high: 0.70
+    medium: 0.50
+    low: 0.30
+  alert_cooldown_seconds: 30   # Prevent alert flooding
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  cors_origins: ["*"]
+  ws_async_mode: "eventlet"
+  rate_limit: 100              # requests per minute
+
+dashboard:
+  refresh_interval_ms: 2000   # Chart refresh rate
+  max_alerts_displayed: 50
+  graph_node_limit: 100

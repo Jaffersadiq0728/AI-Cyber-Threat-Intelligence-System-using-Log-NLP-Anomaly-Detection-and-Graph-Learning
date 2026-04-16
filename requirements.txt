@@ -1,0 +1,54 @@
+# ============================================================
+# AI Cyber Threat Intelligence System - Requirements
+# ============================================================
+
+# Core Data Science
+numpy
+pandas
+scipy
+scikit-learn
+
+# NLP
+gensim
+sentence-transformers
+nltk
+spacy
+
+# Deep Learning (Anomaly Detection + GNN)
+torch
+torchvision
+torch-geometric
+
+# Log Parsing
+drain3
+regex
+
+# Web API & Dashboard
+flask
+flask-socketio
+flask-cors
+eventlet
+
+# Visualization
+matplotlib==3.8.4
+seaborn==0.13.2
+plotly==5.22.0
+networkx==3.3
+
+# Configuration
+pyyaml==6.0.1
+
+# Utilities
+python-dateutil==2.9.0
+tqdm==4.66.4
+joblib==1.4.2
+colorama==0.4.6
+
+# MITRE ATT&CK
+mitreattack-python==3.0.3
+
+# Kafka (optional streaming)
+# kafka-python==2.0.2
+
+# Testing
+pytest==8.2.0
